@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiamiStairs SVG to PDF Converter</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/svg2pdf.js/2.2.0/svg2pdf.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    h1 {
+      color: #0ea5e9;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+    }
+    .svg-preview {
+      border: 1px solid #cbd5e1;
+      margin: 20px 0;
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    button {
+      background-color: #0ea5e9;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      transition: background-color 0.2s;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    button:hover {
+      background-color: #0369a1;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    .info {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #f1f5f9;
+      border-radius: 5px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .logo {
+      max-width: 200px;
+      margin-bottom: 20px;
+    }
+    footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/MiamiStairs%20Logo%20V2%20Full%20Size-bnIeqptfoBb0ob9yLg8qkZGS5Kt8jy.png" alt="MiamiStairs Logo" class="logo">
+    <h1>MiamiStairs SVG Cover Preview</h1>
+    <div id="svgContainer" class="svg-preview"></div>
+    <button id="convertBtn">Convert to PDF</button>
+    <div class="info">
+      <p>This page displays the SVG cover design for the MiamiStairs product catalog and allows you to convert it to PDF.</p>
+      <p>The SVG format provides vector graphics that scale perfectly at any resolution, ensuring the highest quality for your catalog.</p>
+    </div>
+    <footer>
+      MiamiStairs © 2023 | www.miamistairs.com
+    </footer>
+  </div>
+  
+  <script>
+    // Load the SVG
+    async function loadSVG() {
+      try {
+        const response = await fetch('./miami-stairs-svg-cover.svg');
+        const svgString = await response.text();
+        
+        // Add SVG to the container
+        const container = document.getElementById('svgContainer');
+        container.innerHTML = svgString;
+        
+        // Adjust SVG to fit container
+        const svgElement = container.querySelector('svg');
+        svgElement.setAttribute('width', '100%');
+        svgElement.setAttribute('height', 'auto');
+        svgElement.style.maxHeight = '600px';
+      } catch (error) {
+        console.error('Error loading SVG:', error);
+      }
+    }
+    
+    // Function to convert SVG to PDF
+    async function convertSVGtoPDF() {
+      try {
+        // Get the SVG element
+        const svgElement = document.querySelector('svg');
+        
+        // Create a new jsPDF instance
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({
+          orientation: 'portrait',
+          unit: 'mm',
+          format: 'a4'
+        });
+        
+        // Convert SVG to PDF
+        await window.svg2pdf(svgElement, doc, {
+          x: 0,
+          y: 0,
+          width: 210,
+          height: 297
+        });
+        
+        // Save the PDF
+        doc.save('miami-stairs-svg-cover.pdf');
+        
+        console.log('PDF created successfully');
+      } catch (error) {
+        console.error('Error converting SVG to PDF:', error);
+      }
+    }
+    
+    // Load SVG when page loads
+    window.addEventListener('DOMContentLoaded', loadSVG);
+    
+    // Add event listener to convert button
+    document.getElementById('convertBtn').addEventListener('click', convertSVGtoPDF);
+  </script>
+</body>
+</html>

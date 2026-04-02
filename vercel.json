@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "buildCommand": "npm run build",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "outputDirectory": ".next",
+  "env": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://axjnkopndjtqvqqxkasa.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF4am5rb3BuZGp0cXZxcXhrYXNhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDAwMTA2MjYsImV4cCI6MjA1NTU4NjYyNn0.rjRDN963isr0fqPWLmwNy1qs2mMFo4LmmH44txertgM",
+    "ZAPIER_WEBHOOK_URL": "https://hooks.zapier.com/hooks/catch/19540289/2gslu6t/"
+  }
+} 

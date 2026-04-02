@@ -1,0 +1,22 @@
+User-agent: *
+Allow: /
+
+# Disallow API routes and admin areas
+Disallow: /api/
+Disallow: /_next/
+Disallow: /admin/
+
+# Allow important pages
+Allow: /about
+Allow: /catalog
+Allow: /designs
+Allow: /gallery
+Allow: /contact
+Allow: /landing
+Allow: /success
+
+# Sitemap location
+Sitemap: https://miamistairs.com/sitemap.xml
+
+# Crawl delay (optional)
+Crawl-delay: 1
